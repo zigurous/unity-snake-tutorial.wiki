@@ -1,7 +1,7 @@
 ## Table of Contents
 
-- [How do I prevent the snake from turning in on itself?](#How-do-I-prevent-the-snake-from-turning-in-on-itself?)
-- [How can I change the speed of the snake without changing the fixed timestep?](#How-can-I-change-the-speed-of-the-snake-without-changing-the-fixed-timestep?)
+- [How do I prevent the snake from turning in on itself?](#how-do-i-prevent-the-snake-from-turning-in-on-itself)
+- [How can I change the speed of the snake without changing the fixed timestep?](#how-can-i-change-the-speed-of-the-snake-without-changing-the-fixed-timestep)
 
 ---
 
