@@ -46,6 +46,7 @@ Full code: https://github.com/zigurous/unity-snake-tutorial/blob/speed-controls/
 We use fixed timestep in the tutorial to control how the fast the snake moves while maintaining perfectly aligned grid positions. This is an easy solution, but one I regret using because it doesn't provide for a lot of flexibility. Fixed timestep affects all of the objects in your game, not just the snake. Let's look at how we can implement this differently. The full updated script is available.
 
 The first thing we want to do is add new variables to our Snake script to customize its speed. The `speed` variable represents the base speed of the snake, and the `speedMultiplier` is an optional value that can be used to easily apply modifiers.
+
 ```csharp
 public class Snake : MonoBehaviour
 {
@@ -56,6 +57,7 @@ public class Snake : MonoBehaviour
 ```
 
 We also need to add a variable to indicate when the next movement update should take place.
+
 ```csharp
 public class Snake : MonoBehaviour
 {
@@ -65,6 +67,7 @@ public class Snake : MonoBehaviour
 ```
 
 Finally, we update our `FixedUpdate` function to only execute the movement code if the current time exceeds the next update, otherwise we call `return` to break out of the function before executing the logic. At the very end of the function, we update the `nextUpdate` based on how quickly our snake is moving. Everything else in between is exactly the same as before.
+
 ```csharp
 private void FixedUpdate()
 {
@@ -94,7 +97,33 @@ private void FixedUpdate()
 
 ### How do I make the snake move through walls to the opposite side?
 
+Full code: https://github.com/zigurous/unity-snake-tutorial/blob/wall-movement/Assets/Scripts/Snake.cs#L83-L101
+
 In many implementations of the game the snake is able to move through walls to go to the opposite side.
+
+Instead of calling the `ResetState` function when the snake collides with a wall, we update its position to move to the opposite wall. This code takes place in the `OnTriggerEnter2D` where we detect the snake has collided with an "Obstacle" (wall).
+
+```csharp
+private void OnTriggerEnter2D(Collider2D other)
+{
+    if (other.gameObject.CompareTag("Food"))
+    {
+        Grow();
+    }
+    else if (other.gameObject.CompareTag("Obstacle"))
+    {
+        Vector3 position = transform.position;
+
+        if (direction.x != 0f) {
+            position.x = -other.transform.position.x + direction.x;
+        } else if (direction.y != 0f) {
+            position.y = -other.transform.position.y + direction.y;
+        }
+
+        transform.position = position;
+    }
+}
+```
 
 ---
 
@@ -105,6 +134,7 @@ Full code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-movement
 With arcade controls the snake will only move when the player presses an input rather than move automatically based on the current direction.
 
 Since input is checked in the `Update` function, we need to move our movement code to that same function. We'll take the code from `FixedUpdate` and move it to the bottom of `Update`.
+
 ```csharp
 private void Update()
 {
@@ -127,6 +157,7 @@ private void Update()
 ```
 
 Then we just need to make some minor modifications to how we handle input. Mainly we need to exit out of the function and not execute the code above if the player does not press any input. We'll do this by calling `return` if none of the inputs are pressed.
+
 ```csharp
 private void Update()
 {
@@ -147,6 +178,7 @@ private void Update()
 ```
 
 Altogether, the `Update` function looks like this:
+
 ```csharp
 private void Update()
 {
