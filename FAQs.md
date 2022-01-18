@@ -41,7 +41,7 @@ private void Update()
 
 ### How can I modify the speed of the snake without changing the fixed timestep?
 
-Full code: https://github.com/zigurous/unity-snake-tutorial/blob/speed-controls/Assets/Scripts/Snake.cs
+Full code: https://github.com/zigurous/unity-snake-tutorial/blob/speed-modifier/Assets/Scripts/Snake.cs
 
 We use fixed timestep in the tutorial to control how the fast the snake moves while maintaining perfectly aligned grid positions. This is an easy solution, but one I regret using because it doesn't provide for a lot of flexibility. Fixed timestep affects all of the objects in your game, not just the snake. Let's look at how we can implement this differently. The full updated script is available.
 
@@ -129,7 +129,7 @@ private void OnTriggerEnter2D(Collider2D other)
 
 ### How can I implement arcade controls?
 
-Full code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-movement/Assets/Scripts/Snake.cs#L17-L44
+Full code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-controls/Assets/Scripts/Snake.cs#L17-L44
 
 With arcade controls the snake will only move when the player presses an input rather than move automatically based on the current direction.
 
