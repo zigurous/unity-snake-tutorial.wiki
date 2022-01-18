@@ -4,12 +4,13 @@
 - [How can I modify the speed of the snake without changing the fixed timestep?](#how-can-i-modify-the-speed-of-the-snake-without-changing-the-fixed-timestep)
 - [How do I make the snake move through walls to the opposite side?](#how-do-i-make-the-snake-move-through-walls-to-the-opposite-side)
 - [How can I implement arcade controls?](#how-can-i-implement-arcade-controls)
+- [How do I rotate the snake segments to match their direction?](#how-do-i-rotate-the-snake-segments-to-match-their-direction)
 
 ---
 
 ### How do I prevent the snake from turning in on itself?
 
-Full code: https://github.com/zigurous/unity-snake-tutorial/blob/main/Assets/Scripts/Snake.cs#L17-L37
+Source code: https://github.com/zigurous/unity-snake-tutorial/blob/main/Assets/Scripts/Snake.cs#L17-L37
 
 If the snake is moving left or right, then it should only be able to turn up or down, and vice versa. Otherwise, the snake is able to turn in on itself and the player instantly loses. This is a problem we forget to account for in the original tutorial, but the solution is pretty simple. We need to add some extra if statements to only allow the snake to change direction along the opposite axis.
 
@@ -41,7 +42,7 @@ private void Update()
 
 ### How can I modify the speed of the snake without changing the fixed timestep?
 
-Full code: https://github.com/zigurous/unity-snake-tutorial/blob/speed-modifier/Assets/Scripts/Snake.cs
+Source code: https://github.com/zigurous/unity-snake-tutorial/blob/speed-modifier/Assets/Scripts/Snake.cs
 
 We use fixed timestep in the tutorial to control how the fast the snake moves while maintaining perfectly aligned grid positions. This is an easy solution, but one I regret using because it doesn't provide for a lot of flexibility. Fixed timestep affects all of the objects in your game, not just the snake. Let's look at how we can implement this differently. The full updated script is available.
 
@@ -97,7 +98,7 @@ private void FixedUpdate()
 
 ### How do I make the snake move through walls to the opposite side?
 
-Full code: https://github.com/zigurous/unity-snake-tutorial/blob/wall-movement/Assets/Scripts/Snake.cs#L83-L101
+Source code: https://github.com/zigurous/unity-snake-tutorial/blob/wall-movement/Assets/Scripts/Snake.cs#L83-L101
 
 In many implementations of the game the snake is able to move through walls to go to the opposite side.
 
@@ -129,7 +130,7 @@ private void OnTriggerEnter2D(Collider2D other)
 
 ### How can I implement arcade controls?
 
-Full code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-controls/Assets/Scripts/Snake.cs#L17-L44
+Source code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-controls/Assets/Scripts/Snake.cs#L17-L44
 
 With arcade controls the snake will only move when the player presses an input rather than move automatically based on the current direction.
 
@@ -209,3 +210,13 @@ private void Update()
     transform.position = new Vector2(x, y);
 }
 ```
+
+---
+
+### How do I rotate the snake segments to match their direction?
+
+Source code: https://github.com/zigurous/unity-snake-tutorial/tree/sprite-orientation
+
+There is quite a bit of complexity to this problem, so view the source code linked above for the full solution. In order to solve this problem, each individual segment in the snake needs to keep track of its direction so it can be rotated based on that direction. A new script has been created called `SnakeSegment` which is added to each individual segment of the snake. This script stores the direction of the segment and calculates the rotation of the segment based on any change in direction.
+
+The script also updates the sprite for the segment depending on if the segment is the head piece, tail piece, body piece, or corner piece. This is determined based on the index of the segment in the list, as well as if the segment is changing direction (turning) or not.
