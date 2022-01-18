@@ -2,6 +2,7 @@
 
 - [How do I prevent the snake from turning in on itself?](#how-do-i-prevent-the-snake-from-turning-in-on-itself)
 - [How can I modify the speed of the snake without changing the fixed timestep?](#how-can-i-modify-the-speed-of-the-snake-without-changing-the-fixed-timestep)
+- [How can I implement arcade controls?](#how-can-i-implement-arcade-controls)
 
 ---
 
@@ -83,5 +84,85 @@ private void FixedUpdate()
 
     transform.position = new Vector2(x, y);
     nextUpdate = Time.time + (1f / (speed * speedMultiplier));
+}
+```
+
+### How can I implement arcade controls?
+
+Full code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-movement/Assets/Scripts/Snake.cs
+
+With arcade controls the snake will only move when the player presses an input rather than move automatically based on the current direction.
+
+Since input is checked in the `Update` function, we need to move our movement code to that same function. We'll take the code from `FixedUpdate` and move it to the bottom of `Update`.
+```csharp
+private void Update()
+{
+    //...
+
+    // Set each segment's position to be the same as the one it follows. We
+    // must do this in reverse order so the position is set to the previous
+    // position, otherwise they will all be stacked on top of each other.
+    for (int i = segments.Count - 1; i > 0; i--) {
+        segments[i].position = segments[i - 1].position;
+    }
+
+    // Move the snake in the direction it is facing
+    // Round the values to ensure it aligns to the grid
+    float x = Mathf.Round(transform.position.x) + direction.x;
+    float y = Mathf.Round(transform.position.y) + direction.y;
+
+    transform.position = new Vector2(x, y);
+}
+```
+
+Then we just need to make some minor modifications to how we handle input. Mainly we need to exit out of the function and not execute the code above if the player does not press any input. We'll do this by calling `return` if none of the inputs are pressed.
+```csharp
+private void Update()
+{
+    if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) {
+        direction = Vector2.up;
+    } else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) {
+        direction = Vector2.down;
+    } else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) {
+        direction = Vector2.right;
+    } else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) {
+        direction = Vector2.left;
+    } else {
+        return;
+    }
+
+    //...
+}
+```
+
+Altogether, the `Update` function looks like this:
+```csharp
+private void Update()
+{
+    if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) {
+        direction = Vector2.up;
+    } else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) {
+        direction = Vector2.down;
+    } else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) {
+        direction = Vector2.right;
+    } else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) {
+        direction = Vector2.left;
+    } else {
+        return;
+    }
+
+    // Set each segment's position to be the same as the one it follows. We
+    // must do this in reverse order so the position is set to the previous
+    // position, otherwise they will all be stacked on top of each other.
+    for (int i = segments.Count - 1; i > 0; i--) {
+        segments[i].position = segments[i - 1].position;
+    }
+
+    // Move the snake in the direction it is facing
+    // Round the values to ensure it aligns to the grid
+    float x = Mathf.Round(transform.position.x) + direction.x;
+    float y = Mathf.Round(transform.position.y) + direction.y;
+
+    transform.position = new Vector2(x, y);
 }
 ```
