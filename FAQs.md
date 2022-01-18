@@ -1,7 +1,7 @@
 ## Table of Contents
 
 - [How do I prevent the snake from turning in on itself?](#how-do-i-prevent-the-snake-from-turning-in-on-itself)
-- [How can I change the speed of the snake without changing the fixed timestep?](#how-can-i-change-the-speed-of-the-snake-without-changing-the-fixed-timestep)
+- [How can I modify the speed of the snake without changing the fixed timestep?](#how-can-i-modify-the-speed-of-the-snake-without-changing-the-fixed-timestep)
 
 ---
 
@@ -35,4 +35,53 @@ private void Update()
 
 ---
 
-### How can I change the speed of the snake without changing the fixed timestep?
+### How can I modify the speed of the snake without changing the fixed timestep?
+
+Full code: https://github.com/zigurous/unity-snake-tutorial/blob/speed-controls/Assets/Scripts/Snake.cs
+
+We use fixed timestep in the tutorial to control how the fast the snake moves while maintaining perfectly aligned grid positions. This is an easy solution, but one I regret using because it doesn't provide for a lot of flexibility. Fixed timestep affects all of the objects in your game, not just the snake. Let's look at how we can implement this differently. The full updated script is available.
+
+The first thing we want to do is add new variables to our Snake script to customize its speed. The `speed` variable represents the base speed of the snake, and the `speedMultiplier` is an optional value that can be used to easily apply modifiers.
+```csharp
+public class Snake : MonoBehaviour
+{
+    //...
+    public float speed = 20f;
+    public float speedMultiplier = 1f;
+}
+```
+
+We also need to add a variable to indicate when the next movement update should take place.
+```csharp
+public class Snake : MonoBehaviour
+{
+    //...
+    private float nextUpdate;
+}
+```
+
+Finally, we update our `FixedUpdate` function to only execute the movement code if the current time exceeds the next update, otherwise we call `return` to break out of the function before executing the logic. At the very end of the function, we update the `nextUpdate` based on how quickly our snake is moving. Everything else in between is exactly the same as before.
+```csharp
+private void FixedUpdate()
+{
+    // Wait until the next update before proceeding
+    if (Time.time < nextUpdate) {
+        return;
+    }
+
+    // Set each segment's position to be the same as the one it follows. We
+    // must do this in reverse order so the position is set to the previous
+    // position, otherwise they will all be stacked on top of each other.
+    for (int i = segments.Count - 1; i > 0; i--) {
+        segments[i].position = segments[i - 1].position;
+    }
+
+    // Move the snake in the direction it is facing
+    // Round the values to ensure it aligns to the grid
+    float x = Mathf.Round(transform.position.x) + direction.x;
+    float y = Mathf.Round(transform.position.y) + direction.y;
+
+    transform.position = new Vector2(x, y);
+    nextUpdate = Time.time + (1f / (speed * speedMultiplier));
+}
+```
