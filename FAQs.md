@@ -8,7 +8,7 @@
 
 ### How do I prevent the snake from turning in on itself?
 
-Full code: https://github.com/zigurous/unity-snake-tutorial/blob/main/Assets/Scripts/Snake.cs
+Full code: https://github.com/zigurous/unity-snake-tutorial/blob/main/Assets/Scripts/Snake.cs#L17-L37
 
 If the snake is moving left or right, then it should only be able to turn up or down, and vice versa. Otherwise, the snake is able to turn in on itself and the player instantly loses. This is a problem we forget to account for in the original tutorial, but the solution is pretty simple. We need to add some extra if statements to only allow the snake to change direction along the opposite axis.
 
