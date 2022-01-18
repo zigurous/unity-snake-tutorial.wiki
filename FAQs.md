@@ -32,3 +32,7 @@ private void Update()
     }
 }
 ```
+
+---
+
+### How can I change the speed of the snake without changing the fixed timestep?
