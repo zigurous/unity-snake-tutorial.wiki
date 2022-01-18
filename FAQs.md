@@ -91,7 +91,7 @@ private void FixedUpdate()
 
 ### How can I implement arcade controls?
 
-Full code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-movement/Assets/Scripts/Snake.cs
+Full code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-movement/Assets/Scripts/Snake.cs#L17-L44
 
 With arcade controls the snake will only move when the player presses an input rather than move automatically based on the current direction.
 
