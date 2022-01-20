@@ -5,6 +5,7 @@
 - [How do I make the snake move through walls to the opposite side?](#how-do-i-make-the-snake-move-through-walls-to-the-opposite-side)
 - [How can I implement arcade controls?](#how-can-i-implement-arcade-controls)
 - [How do I rotate the snake segments to match their direction?](#how-do-i-rotate-the-snake-segments-to-match-their-direction)
+- [How do I write the "≠" symbol in the code?](#how-do-i-write-the--symbol-in-the-code)
 
 ---
 
@@ -220,3 +221,9 @@ Source code: https://github.com/zigurous/unity-snake-tutorial/tree/sprite-orient
 There is quite a bit of complexity to this problem, so view the source code linked above for the full solution. In order to solve this problem, each individual segment in the snake needs to keep track of its direction so it can be rotated based on that direction. A new script has been created called `SnakeSegment` which is added to each individual segment of the snake. This script stores the direction of the segment and calculates the rotation of the segment based on any change in direction.
 
 The script also updates the sprite for the segment depending on if the segment is the head piece, tail piece, body piece, or corner piece. This is determined based on the index of the segment in the list, as well as if the segment is changing direction (turning) or not.
+
+---
+
+### How do I write the "≠" symbol in the code?
+
+In the video I had font ligatures turned on in my editor which displays certain character combinations differently. This is something I've turned off for future videos to prevent confusion for those who aren't familiar with it. The `≠` symbol is actually written as `!=`, which means "not equal".
