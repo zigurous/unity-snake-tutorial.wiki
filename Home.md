@@ -1,3 +1,9 @@
+## Links
+
+- [YouTube Video](https://youtu.be/U8gUnpeaMbQ)
+- [Source Code](https://github.com/zigurous/unity-snake-tutorial)
+- [Discord](https://discord.gg/DdYyWVb)
+
 ## FAQs
 
 - [How do I prevent the snake from turning in on itself?](#how-do-i-prevent-the-snake-from-turning-in-on-itself)
