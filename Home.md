@@ -1,6 +1,6 @@
 ## Links
 
-- [YouTube Video](https://youtu.be/U8gUnpeaMbQ)
+- [Tutorial Video](https://youtu.be/U8gUnpeaMbQ)
 - [Source Code](https://github.com/zigurous/unity-snake-tutorial)
 - [Discord](https://discord.gg/DdYyWVb)
 
