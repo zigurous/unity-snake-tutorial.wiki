@@ -8,6 +8,7 @@
 
 - [How do I prevent the snake from turning in on itself?](#how-do-i-prevent-the-snake-from-turning-in-on-itself)
 - [How can I modify the speed of the snake without changing the fixed timestep?](#how-can-i-modify-the-speed-of-the-snake-without-changing-the-fixed-timestep)
+- [How do I prevent food from spawning below the snake?](#how-do-i-prevent-food-from-spawning-below-the-snake)
 - [How do I make the snake move through walls to the opposite side?](#how-do-i-make-the-snake-move-through-walls-to-the-opposite-side)
 - [How can I implement arcade controls?](#how-can-i-implement-arcade-controls)
 - [How do I rotate the snake segments to match their direction?](#how-do-i-rotate-the-snake-segments-to-match-their-direction)
@@ -98,6 +99,76 @@ private void FixedUpdate()
 
     transform.position = new Vector2(x, y);
     nextUpdate = Time.time + (1f / (speed * speedMultiplier));
+}
+```
+
+---
+
+### How do I prevent food from spawning on the snake?
+
+Source code: https://github.com/zigurous/unity-snake-tutorial/tree/food-spawning
+
+To prevent food from spawning on the snake, we need to check if the position of the food is the same as any of the snake segments. If it is the same, we will update the food position to a new position.
+
+First, we need to add a helper function to the `Snake.cs` script to check if a set of coordinates are occupied by the snake. The following code loops through each snake segment and checks if the position is equal to the provided coordinates. If they are equal, it returns true, otherwise it returns false.
+
+```csharp
+public bool Occupies(float x, float y)
+{
+    foreach (Transform segment in segments)
+    {
+        if (segment.position.x == x && segment.position.y == y) {
+            return true;
+        }
+    }
+
+    return false;
+}
+```
+
+Now we can use this helper function in the `Food.cs` script, but we need a reference to the snake so we can call the function. We'll add a new variable to the class and assign the value in `Awake`.
+
+```csharp
+private Snake snake;
+
+private void Awake()
+{
+    snake = FindObjectOfType<Snake>();
+}
+```
+
+Finally, we can call the helper function to check if the food coordinates are occupied by the snake. We will advance the food position to the next row/column until the position is not occupied by the snake.
+
+```csharp
+public void RandomizePosition()
+{
+    Bounds bounds = gridArea.bounds;
+
+    // Pick a random position inside the bounds
+    float x = Random.Range(bounds.min.x, bounds.max.x);
+    float y = Random.Range(bounds.min.y, bounds.max.y);
+
+    // Round the values to ensure it aligns with the grid
+    x = Mathf.Round(x);
+    y = Mathf.Round(y);
+
+    // Prevent food from spawning on the snake
+    while (snake.Occupies(x, y))
+    {
+        x++;
+
+        if (x > bounds.max.x)
+        {
+            x = bounds.min.x;
+            y++;
+
+            if (y > bounds.max.y) {
+                y = bounds.min.y;
+            }
+        }
+    }
+
+    transform.position = new Vector2(x, y);
 }
 ```
 
