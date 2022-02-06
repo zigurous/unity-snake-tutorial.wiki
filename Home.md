@@ -8,7 +8,7 @@
 
 - [How do I prevent the snake from turning in on itself?](#how-do-i-prevent-the-snake-from-turning-in-on-itself)
 - [How can I modify the speed of the snake without changing the fixed timestep?](#how-can-i-modify-the-speed-of-the-snake-without-changing-the-fixed-timestep)
-- [How do I prevent food from spawning below the snake?](#how-do-i-prevent-food-from-spawning-below-the-snake)
+- [How do I prevent food from spawning on the snake?](#how-do-i-prevent-food-from-spawning-on-the-snake)
 - [How do I make the snake move through walls to the opposite side?](#how-do-i-make-the-snake-move-through-walls-to-the-opposite-side)
 - [How can I implement arcade controls?](#how-can-i-implement-arcade-controls)
 - [How do I rotate the snake segments to match their direction?](#how-do-i-rotate-the-snake-segments-to-match-their-direction)
