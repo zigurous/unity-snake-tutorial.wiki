@@ -168,6 +168,7 @@ public void RandomizePosition()
         }
     }
 
+    // Assign the final position
     transform.position = new Vector2(x, y);
 }
 ```
