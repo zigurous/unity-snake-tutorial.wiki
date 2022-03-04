@@ -20,7 +20,32 @@
 
 Source code: https://github.com/zigurous/unity-snake-tutorial/blob/main/Assets/Scripts/Snake.cs#L17-L37
 
-If the snake is moving left or right, then it should only be able to turn up or down, and vice versa. Otherwise, the snake is able to turn in on itself and the player instantly loses. This is a problem we forget to account for in the original tutorial, but the solution is pretty simple. We need to add some extra if statements to only allow the snake to change direction along the opposite axis.
+If the snake is moving left or right, then it should only be able to turn up or down, and vice versa. Otherwise, the snake is able to turn in on itself and the player instantly loses. This is a problem we forgot to account for in the original tutorial. There is also a similar but different problem where the snake can turn in on itself due to the timing difference between `Update` (where inputs are read) and `FixedUpdate` (where the snake movement occurs). We will fix both issues with the same solution.
+
+First, in the Snake script we need to add a new variable to the class to store the user input.
+
+```csharp
+private Vector2 input;
+```
+
+Instead of assigning the `direction`, we will assign `input` inside the `Update` function.
+
+```csharp
+private void Update()
+{
+    if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) {
+        input = Vector2.up;
+    } else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) {
+        input = Vector2.down;
+    } else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) {
+        input = Vector2.right;
+    } else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) {
+        input = Vector2.left;
+    }
+}
+```
+
+We also need to add a couple if statements to only assign the input based on the current direction of the snake. If the snake is moving up/down, then we only look for left/right inputs, and vice versa.
 
 ```csharp
 private void Update()
@@ -29,20 +54,33 @@ private void Update()
     if (direction.x != 0f)
     {
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) {
-            direction = Vector2.up;
+            input = Vector2.up;
         } else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) {
-            direction = Vector2.down;
+            input = Vector2.down;
         }
     }
     // Only allow turning left or right while moving in the y-axis
     else if (direction.y != 0f)
     {
         if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) {
-            direction = Vector2.right;
+            input = Vector2.right;
         } else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) {
-            direction = Vector2.left;
+            input = Vector2.left;
         }
     }
+}
+```
+
+Lastly, we assign the new direction to the input in `FixedUpdate`. This prevents the timing issue. The rest of the movement code remains the same.
+
+```csharp
+private void FixedUpdate()
+{
+    if (input != Vector2.zero) {
+        direction = input;
+    }
+
+    //...
 }
 ```
 
