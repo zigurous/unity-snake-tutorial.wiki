@@ -18,7 +18,7 @@
 
 ### How do I prevent the snake from turning in on itself?
 
-Source code: https://github.com/zigurous/unity-snake-tutorial/blob/main/Assets/Scripts/Snake.cs#L17-L37
+Source code: https://github.com/zigurous/unity-snake-tutorial/blob/main/Assets/Scripts/Snake.cs#L18-L46
 
 If the snake is moving left or right, then it should only be able to turn up or down, and vice versa. Otherwise, the snake is able to turn in on itself and the player instantly loses. This is a problem we forgot to account for in the original tutorial. There is also a similar but different problem where the snake can turn in on itself due to the timing difference between `Update` (where inputs are read) and `FixedUpdate` (where the snake movement occurs). We will fix both issues with the same solution.
 
