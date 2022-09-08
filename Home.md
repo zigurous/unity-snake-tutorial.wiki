@@ -90,7 +90,7 @@ private void FixedUpdate()
 
 Source code: https://github.com/zigurous/unity-snake-tutorial/blob/speed-modifier/Assets/Scripts/Snake.cs
 
-We use fixed timestep in the tutorial to control how the fast the snake moves while maintaining perfectly aligned grid positions. This is an easy solution, but one I regret using because it doesn't provide for a lot of flexibility. Fixed timestep affects all of the objects in your game, not just the snake. Let's look at how we can implement this differently. The full updated script is available.
+We use fixed timestep in the tutorial to control how the fast the snake moves while maintaining perfectly aligned grid positions. This is an easy solution, but it doesn't provide for a lot of flexibility. Fixed timestep affects all of the objects in your game, not just the snake. Let's look at how we can implement this differently. The full updated script is available.
 
 The first thing we want to do is add new variables to our Snake script to customize its speed. The `speed` variable represents the base speed of the snake, and the `speedMultiplier` is an optional value that can be used to easily apply modifiers.
 
