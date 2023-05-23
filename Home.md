@@ -6,6 +6,7 @@
 
 ## FAQs
 
+- [Is the source project free to use anywhere?](#is-the-source-project-free-to-use-anywhere)
 - [How do I prevent the snake from turning in on itself?](#how-do-i-prevent-the-snake-from-turning-in-on-itself)
 - [How can I modify the speed of the snake without changing the fixed timestep?](#how-can-i-modify-the-speed-of-the-snake-without-changing-the-fixed-timestep)
 - [How do I prevent food from spawning on the snake?](#how-do-i-prevent-food-from-spawning-on-the-snake)
@@ -13,6 +14,12 @@
 - [How can I implement arcade controls?](#how-can-i-implement-arcade-controls)
 - [How do I rotate the snake segments to match their direction?](#how-do-i-rotate-the-snake-segments-to-match-their-direction)
 - [How do I write the "≠" symbol in the code?](#how-do-i-write-the--symbol-in-the-code)
+
+---
+
+### Is the source project free to use anywhere?
+
+Yes, you are free to use the source project of any of my tutorials for any purpose. However, keep in mind there still may be copyright and/or trademark laws that apply to the original material since most of the games I create for my tutorials are not original works by me. I make my tutorials for educational purposes only, but you are responsible for how you use the materials.
 
 ---
 
