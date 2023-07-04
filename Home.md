@@ -6,7 +6,7 @@
 
 ## FAQs
 
-- [Is the source project free to use anywhere?](#is-the-source-project-free-to-use-anywhere)
+- [Is the source project free to use?](#is-the-source-project-free-to-use)
 - [How do I prevent the snake from turning in on itself?](#how-do-i-prevent-the-snake-from-turning-in-on-itself)
 - [How can I modify the speed of the snake without changing the fixed timestep?](#how-can-i-modify-the-speed-of-the-snake-without-changing-the-fixed-timestep)
 - [How do I prevent food from spawning on the snake?](#how-do-i-prevent-food-from-spawning-on-the-snake)
@@ -17,15 +17,13 @@
 
 ---
 
-### Is the source project free to use anywhere?
+### Is the source project free to use?
 
-Yes, you are free to use the source project of any of my tutorials for any purpose. However, keep in mind there still may be copyright and/or trademark laws that apply to the original material since most of the games I create for my tutorials are not original works by me. I make my tutorials for educational purposes only, but you are responsible for how you use the materials.
+Yes, you are free to use the project for any purpose. However, keep in mind that copyright and/or trademark laws can still apply to the original material since many of the games in my tutorials were not originally authored by me. I open source my own code for the community to learn from, but the projects are intended for educational purposes only.
 
 ---
 
 ### How do I prevent the snake from turning in on itself?
-
-Source code: https://github.com/zigurous/unity-snake-tutorial/blob/main/Assets/Scripts/Snake.cs#L18-L46
 
 If the snake is moving left or right, then it should only be able to turn up or down, and vice versa. Otherwise, the snake is able to turn in on itself and the player instantly loses. This is a problem we forgot to account for in the original tutorial. There is also a similar but different problem where the snake can turn in on itself due to the timing difference between `Update` (where inputs are read) and `FixedUpdate` (where the snake movement occurs). We will fix both issues with the same solution.
 
@@ -95,8 +93,6 @@ private void FixedUpdate()
 
 ### How can I modify the speed of the snake without changing the fixed timestep?
 
-Source code: https://github.com/zigurous/unity-snake-tutorial/blob/speed-modifier/Assets/Scripts/Snake.cs
-
 We use fixed timestep in the tutorial to control how the fast the snake moves while maintaining perfectly aligned grid positions. This is an easy solution, but it doesn't provide for a lot of flexibility. Fixed timestep affects all of the objects in your game, not just the snake. Let's look at how we can implement this differently.
 
 The first thing we want to do is add new variables to our Snake script to customize its speed. The `speed` variable represents the base speed of the snake, and the `speedMultiplier` is an optional value that can be used to easily apply modifiers.
@@ -120,7 +116,7 @@ public class Snake : MonoBehaviour
 }
 ```
 
-Finally, we update our `FixedUpdate` function to only execute the movement code if the current time exceeds the next update, otherwise we call `return` to break out of the function before executing the logic. At the very end of the function, we update the `nextUpdate` based on how quickly our snake is moving. Everything else in between is exactly the same as before.
+Finally, we update our `FixedUpdate` function to only execute the movement code if the current time exceeds the next update, otherwise we call `return` to break out of the function before executing the logic. At the very end of the function, we set the `nextUpdate` based on how quickly our snake is moving. Everything else in between is exactly the same as before.
 
 ```csharp
 private void FixedUpdate()
@@ -150,8 +146,6 @@ private void FixedUpdate()
 ---
 
 ### How do I prevent food from spawning on the snake?
-
-Source code: https://github.com/zigurous/unity-snake-tutorial/tree/food-spawning
 
 To prevent food from spawning on the snake, we need to check if the position of the food is the same as any of the snake segments. If it is the same, we will update the food position to a new position.
 
@@ -222,11 +216,9 @@ public void RandomizePosition()
 
 ### How do I make the snake move through walls to the opposite side?
 
-Source code: https://github.com/zigurous/unity-snake-tutorial/blob/wall-movement/Assets/Scripts/Snake.cs#L83-L101
+In many implementations of the game the snake is able to move through walls to go to the opposite side. First, let's change the tag of each wall from "Obstacle" to "Wall". This allows us to distinguish them from other objects.
 
-In many implementations of the game the snake is able to move through walls to go to the opposite side.
-
-Instead of calling the `ResetState` function when the snake collides with a wall, we update its position to move to the opposite wall. This code takes place in the `OnTriggerEnter2D` where we detect the snake has collided with an "Obstacle" (wall).
+Instead of calling the `ResetState` function when the snake collides with a wall, we update its position to move to the opposite wall. This code takes place in the `OnTriggerEnter2D` when we detect the snake has collided with a "Wall".
 
 ```csharp
 private void OnTriggerEnter2D(Collider2D other)
@@ -236,6 +228,10 @@ private void OnTriggerEnter2D(Collider2D other)
         Grow();
     }
     else if (other.gameObject.CompareTag("Obstacle"))
+    {
+        ResetState();
+    }
+    else if (other.gameObject.CompareTag("Wall"))
     {
         Vector3 position = transform.position;
 
