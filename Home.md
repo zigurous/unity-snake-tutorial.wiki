@@ -270,9 +270,8 @@ private void Update()
 
     // Move the snake in the direction it is facing
     // Round the values to ensure it aligns to the grid
-    float x = Mathf.Round(transform.position.x) + direction.x;
-    float y = Mathf.Round(transform.position.y) + direction.y;
-
+    int x = Mathf.RoundToInt(transform.position.x) + direction.x;
+    int y = Mathf.RoundToInt(transform.position.y) + direction.y;
     transform.position = new Vector2(x, y);
 }
 ```
