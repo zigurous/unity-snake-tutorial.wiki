@@ -335,11 +335,11 @@ private void Update()
 
 Source code: https://github.com/zigurous/unity-snake-tutorial/tree/sprite-orientation
 
-Full changes: https://github.com/zigurous/unity-snake-tutorial/compare/main...sprite-orientation
-
 There is quite a bit of complexity to this problem, so view the source code linked above for the full solution. In order to solve this problem, each individual segment in the snake needs to keep track of its direction so it can be rotated based on that direction. A new script has been created called `SnakeSegment` which is added to each individual segment of the snake. This script stores the direction of the segment and calculates the rotation of the segment based on any change in direction.
 
 The script also updates the sprite for the segment depending on if the segment is the head piece, tail piece, body piece, or corner piece. This is determined based on the index of the segment in the list, as well as if the segment is changing direction (turning) or not.
+
+Full changes: https://github.com/zigurous/unity-snake-tutorial/compare/main...sprite-orientation
 
 ---
 
