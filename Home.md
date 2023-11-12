@@ -282,13 +282,13 @@ Then we just need to make some minor modifications to how we handle input. Mainl
 private void Update()
 {
     if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) {
-        direction = Vector2.up;
+        direction = Vector2Int.up;
     } else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) {
-        direction = Vector2.down;
+        direction = Vector2Int.down;
     } else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) {
-        direction = Vector2.right;
+        direction = Vector2Int.right;
     } else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) {
-        direction = Vector2.left;
+        direction = Vector2Int.left;
     } else {
         return;
     }
@@ -303,13 +303,13 @@ Altogether, the `Update` function looks like this:
 private void Update()
 {
     if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) {
-        direction = Vector2.up;
+        direction = Vector2Int.up;
     } else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) {
-        direction = Vector2.down;
+        direction = Vector2Int.down;
     } else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) {
-        direction = Vector2.right;
+        direction = Vector2Int.right;
     } else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) {
-        direction = Vector2.left;
+        direction = Vector2Int.left;
     } else {
         return;
     }
@@ -323,9 +323,8 @@ private void Update()
 
     // Move the snake in the direction it is facing
     // Round the values to ensure it aligns to the grid
-    float x = Mathf.Round(transform.position.x) + direction.x;
-    float y = Mathf.Round(transform.position.y) + direction.y;
-
+    int x = Mathf.RoundToInt(transform.position.x) + direction.x;
+    int y = Mathf.RoundToInt(transform.position.y) + direction.y;
     transform.position = new Vector2(x, y);
 }
 ```
