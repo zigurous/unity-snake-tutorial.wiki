@@ -250,7 +250,7 @@ private void OnTriggerEnter2D(Collider2D other)
 
 ### How can I implement arcade controls?
 
-Source code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-controls/Assets/Scripts/Snake.cs#L17-L44
+Source code: https://github.com/zigurous/unity-snake-tutorial/blob/arcade-controls/Assets/Scripts/Snake.cs#L21-L47
 
 With arcade controls the snake will only move when the player presses an input rather than move automatically based on the current direction.
 
